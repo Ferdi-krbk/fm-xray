@@ -1,0 +1,149 @@
+@import "tailwindcss";
+:root {
+  --canvas-bg: radial-gradient(68% 54% at 12% 6%, rgba(56, 189, 248, 0.20) 0%, transparent 58%),
+    radial-gradient(64% 52% at 88% 10%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.18) 0%, transparent 56%),
+    radial-gradient(58% 48% at 50% 100%, rgba(129, 140, 248, 0.14) 0%, transparent 60%),
+    linear-gradient(155deg, #f7f9fe 0%, #edf2fc 52%, #f4f1fe 100%);
+  --surface: rgba(255, 255, 255, 0.64);
+  --surface-tint: rgba(255, 255, 255, 0.50);
+  --glass-bg: linear-gradient(152deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 248, 255, 0.74) 100%);
+  --glass-outer: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --ink: #0f111a; --ink-2: #4b4f63; --ink-3: #7f8499;
+  --accent: #ff2e93; --accent-r: 255; --accent-g: 46; --accent-b: 147;
+  --accent-soft: rgba(255, 46, 147, 0.12); --accent-ring: rgba(255, 46, 147, 0.28); --on-accent: #ffffff;
+  --emerald: #10b981; --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b; --amber-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444; --danger-soft: rgba(239, 68, 68, 0.14);
+  --island-bg: linear-gradient(152deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 247, 255, 0.68) 100%);
+  --dock-bg: linear-gradient(152deg, rgba(255, 255, 255, 0.76) 0%, rgba(244, 248, 255, 0.60) 100%);
+  --shadow-glass: 0 24px 54px -14px rgba(15, 23, 42, 0.18), 0 4px 16px -2px rgba(15, 23, 42, 0.06), inset 0 1.5px 1px rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.55), inset 0 -1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 4px 16px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme="dark"] {
+  --canvas-bg: radial-gradient(72% 56% at 14% 6%, rgba(56, 189, 248, 0.16) 0%, transparent 56%),
+    radial-gradient(66% 54% at 88% 10%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.18) 0%, transparent 54%),
+    radial-gradient(58% 46% at 50% 100%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, #0e1018 0%, #090b12 55%, #0c0e17 100%);
+  --surface: rgba(255, 255, 255, 0.052);
+  --surface-tint: rgba(255, 255, 255, 0.055);
+  --glass-bg: linear-gradient(152deg, rgba(32, 36, 52, 0.84) 0%, rgba(16, 18, 28, 0.82) 100%);
+  --glass-outer: rgba(255, 255, 255, 0.17);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ink: #f6f7fc; --ink-2: #a8acc2; --ink-3: #767b94;
+  --island-bg: linear-gradient(152deg, rgba(40, 44, 64, 0.76) 0%, rgba(20, 22, 34, 0.72) 100%);
+  --dock-bg: linear-gradient(152deg, rgba(34, 38, 56, 0.70) 0%, rgba(16, 18, 28, 0.68) 100%);
+  --shadow-glass: 0 28px 60px -14px rgba(0, 0, 0, 0.74), 0 0 0 0.5px rgba(255, 255, 255, 0.08), inset 0 1.5px 0.8px rgba(255, 255, 255, 0.26), inset 1px 0 0 rgba(255, 255, 255, 0.10), inset 0 -1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 6px 18px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+*{box-sizing:border-box}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none}
+::-webkit-scrollbar-thumb{border-radius:999px;background-color:color-mix(in srgb,var(--ink) 12%,transparent);transition:background-color .2s}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+::-webkit-scrollbar-thumb:active{background-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+:root{--island-shadow:0 5px 20px -6px #131a3329,inset 0 1px 1px var(--glass-outer);--fade:#eff2fc}
+:root[data-theme=dark]{--fade:#0c0e17;color-scheme:dark}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI","Inter",system-ui,sans-serif;font-size:13px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;color:var(--ink);user-select:none}
+.app-canvas{height:100dvh;overflow:hidden;background:var(--canvas-bg);display:flex;flex-direction:column}
+header,.controls,button,.badge,label,.segment,.dock-glass,.recent,.rowActions,.event,.notice,.tools,.pop h2,.cabin h2,.verdict h1{display:flex;align-items:center;gap:9px}
+header{height:83px;flex:none;position:relative;padding:0 22px 0 29px;justify-content:space-between;app-region:drag;-webkit-app-region:drag}
+header button,.controls{app-region:no-drag;-webkit-app-region:no-drag}
+button{font:inherit;cursor:pointer;border:0;border-radius:9999px;padding:10px 14px;font-weight:560;justify-content:center;white-space:nowrap;position:relative;transition:transform .18s,background-color .2s,color .2s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent-ring);outline-offset:3px}
+button:disabled{cursor:default}
+button:not(:disabled):hover,.pill-glass-hover:hover{transform:translateY(-1px) scale(1.03);background-color:var(--surface-tint)}
+button:not(:disabled):active,.pill-glass-hover:active{transform:scale(.95)}
+.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+.brand{font-size:17px;letter-spacing:-.55px;font-weight:680;padding:7px 10px;gap:10px}
+.brand .lucide{width:25px;height:25px;color:var(--accent)}
+.controls{gap:4px}.controls button{width:36px;height:34px;padding:0}.controls svg{width:15px}.controls .close:hover{background:var(--danger);color:white}
+.island{position:absolute;left:50%;translate:-50% 0;max-width:55%;border:1px solid var(--glass-outer);background:var(--island-bg);box-shadow:var(--island-shadow);backdrop-filter:blur(32px) saturate(210%);padding:11px 19px;gap:10px;z-index:2}
+.island i{height:8px;width:8px;background:var(--emerald);border-radius:100%;flex-shrink:0}
+.island .pulse{background:var(--accent);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.46}}
+small,p{font-size:13px;color:var(--ink-2);line-height:1.55;font-weight:420}
+main{overflow-y:auto;flex:1;min-height:0;align-self:center;width:100%;padding:24px 22px 112px;scroll-padding-bottom:112px}
+.stage{display:flex;flex-direction:column;gap:13px;padding-bottom:24px}
+.liquid-glass,.glass-row,.dock-glass{position:relative;border:1px solid var(--glass-outer);background:var(--glass-bg);box-shadow:var(--shadow-glass);backdrop-filter:blur(30px) saturate(165%)}
+.liquid-glass::before{content:"";position:absolute;top:0;left:8%;width:84%;height:1px;background:linear-gradient(90deg,transparent,var(--glass-outer),transparent);pointer-events:none}
+.chamber{margin-top:clamp(12px,calc(27vh - 114px),180px);padding:clamp(36px,7vh,80px) 24px;display:flex;align-items:center;flex-direction:column;gap:24px;transition:box-shadow .25s}
+.chamber.drag{box-shadow:var(--shadow-glass),0 0 0 3px var(--accent-ring)}
+.mark{width:82px;height:82px;border-radius:50%;display:grid;place-content:center;background:var(--accent-soft);color:var(--accent)}
+.heroIcon.lucide{width:39px;height:39px;color:var(--accent)}
+.spin{animation:spin 1.4s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1,h2,h3{margin:0;font-weight:645;line-height:1.25;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3vw,31px)}h2{font-size:19px}h3{font-size:16px;margin:18px 8px 3px}
+.segment{border-radius:999px;background:var(--border);padding:4px;gap:1px;width:fit-content}
+.segment button,nav button{isolation:isolate;color:var(--ink-2);padding:9px 17px}
+.segment button:has(.selected),nav button:has(.selected){color:var(--ink)}
+.segment svg{width:16px;height:16px}
+.selected{position:absolute;inset:0;background:var(--surface);border:1px solid var(--glass-outer);border-radius:999px;z-index:-1;box-shadow:var(--shadow-card)}
+:root[data-theme=dark] .selected{background:#ffffff1f}
+.primary,.primary:not(:disabled):hover{background-color:var(--accent);color:var(--on-accent);box-shadow:inset 0 1px 1px #ffffff52,0 3px 9px -4px var(--accent-ring);font-size:14px;padding:13px 27px;font-weight:620}
+.chamber .primary{min-width:168px;margin-top:5px}
+.soft,.badge,.evidence,.points,.rowActions button{border-radius:999px;background:var(--border);padding:7px 13px;font-size:12px;color:var(--ink-2);font-weight:520}
+.badge svg,.soft svg{width:15px;height:15px}
+.glass-row{contain:layout style paint;box-shadow:var(--shadow-card);background:var(--surface);backdrop-filter:blur(20px) saturate(145%)}
+.groupTitle{width:100%;justify-content:flex-start;padding:19px 24px;gap:13px;font-size:14px}
+.groupTitle:not(:disabled):hover{transform:translateY(-1px)}
+.groupTitle svg,.recent>svg,label svg{color:var(--ink-2)}
+.groupTitle svg:last-child{transition:transform .25s}.flip{transform:rotate(180deg)}
+.groupBody{margin:0 24px;padding:16px 0 21px;border-top:1px solid var(--border);user-select:text;overflow-wrap:anywhere}
+.event,.finding{padding:6px 0}
+.event{align-items:baseline}.event span:first-child{flex:none}
+.evidence{display:inline-block;padding:5px 11px;margin:3px 3px 3px 0;max-width:100%;overflow-wrap:anywhere}
+code{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere;color:var(--ink-2)}
+.hash{display:block;margin:12px 0}
+.tools{margin-bottom:2px}
+.verdict,.cabin{padding:29px 32px}
+.Safe{--tone:var(--emerald);--tint:var(--emerald-soft)}
+.Suspicious,.points,.Limited{--tone:var(--amber);--tint:var(--amber-soft)}
+.Malicious{--tone:var(--danger);--tint:var(--danger-soft)}
+.verdict{background:linear-gradient(125deg,var(--tint),transparent 75%),var(--glass-bg)}
+.verdict h1{margin:12px 0 20px;font-size:27px}
+.verdict h1 svg{width:26px;height:26px;color:var(--tone)}
+.score{font-size:38px;letter-spacing:-1px;font-weight:640}.score small{margin-left:4px;letter-spacing:0}
+.signer{max-width:100%;overflow-wrap:anywhere}
+.verdict .gap{margin-top:8px;font-size:12px}
+.recent{gap:16px;padding:17px 23px;min-height:69px}
+.recent b{font-size:14px;font-weight:570}
+.recent small{min-width:72px;text-align:right}
+.recent .badge,.points{background:var(--tint);color:var(--ink)}
+.rowActions{display:none}.recent:hover .rowActions,.recent:focus-within .rowActions{display:flex}
+.recent:hover small,.recent:focus-within small{display:none}
+.rowActions button:last-child{padding:8px}.rowActions svg{width:16px;height:16px}
+.empty{align-self:center;margin-top:20vh;text-align:center;color:var(--ink-2)}
+.empty svg{width:36px;height:36px;margin:0 auto 16px}
+.cabin p,.pop p{margin:12px 0;overflow-wrap:anywhere}.cabin .primary{margin-top:20px}
+.notice{padding:8px 13px;background:var(--amber-soft);border-radius:999px;margin-bottom:10px}.notice button{margin-left:auto}
+.dock-fade-scrim{position:fixed;bottom:0;left:0;right:0;height:122px;background:linear-gradient(transparent,var(--fade) 98%);pointer-events:none}
+.dock-glass{position:fixed;bottom:25px;left:50%;translate:-50% 0;gap:4px;padding:8px;background:var(--dock-bg);backdrop-filter:blur(30px) saturate(220%)}
+.dock-glass button{height:43px;padding:0 19px}
+.dock-glass button:nth-last-child(-n+3){padding:0;width:43px}
+.dock-glass .selected{background:var(--accent-soft);border-color:transparent;box-shadow:none}
+.dock-glass button:has(.selected) svg,.dock-glass button[title]:nth-last-child(2){color:var(--accent)}
+.dock-glass i{height:23px;width:1px;background:var(--border-strong);margin:0 6px}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:6}
+.overlay.settings{background:#060c2236;backdrop-filter:blur(7px)}
+.pop{padding:26px;max-height:90vh;overflow:auto;width:440px}
+.status .pop{align-self:start;margin-top:75px;width:330px}
+.accent .pop{width:auto;align-self:end;margin-bottom:102px;padding:20px}
+.accent button{width:32px;height:32px;padding:0;color:white}
+label{padding:15px 0;font-weight:530}
+label+label{border-top:1px solid var(--border)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{appearance:none;margin-left:auto;width:39px;height:24px;background:var(--border-strong);border-radius:99px;padding:3px;cursor:pointer}
+input[type=checkbox]:before{display:block;content:"";width:18px;height:18px;background:white;border-radius:100%;box-shadow:0 1px 4px #0002;transition:transform .2s}
+input:checked{background:var(--accent)}input:checked:before{transform:translateX(15px)}
+input[type=password]{width:100%;padding:11px 16px;border-radius:99px;background:var(--border);margin-top:15px}
+.pop h3{margin:10px 0}.pop .segment{width:100%}.pop .segment button{flex:1}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-height:660px){header{height:64px}main{padding-top:10px}.chamber{margin-top:8px;gap:18px;padding:28px}.dock-glass{bottom:14px}.mark{width:62px;height:62px}.heroIcon.lucide{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
