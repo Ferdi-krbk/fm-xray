@@ -1,0 +1,9 @@
+bin/
+obj/
+node_modules/
+dist/
+publish/
+*.user
+.vs/
+FM-XRay-Setup*.exe
+*.zip
