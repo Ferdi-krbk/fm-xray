@@ -140,7 +140,9 @@ code{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere;color:
 label{padding:15px 0;font-weight:530}
 label+label,.setting-group{border-top:1px solid var(--border)}
 .setting-group label{padding-bottom:6px}
+.setting-group input[type=range]{margin-bottom:14px}
 .setting-hint{display:block;font-size:12px;line-height:1.45;color:var(--ink-2);padding:0 0 12px 28px}
+.setting-hint-flush{padding:0 0 10px 0}
 input[type=range]{width:100%;accent-color:var(--accent)}
 input[type=checkbox]{appearance:none;margin-left:auto;width:39px;height:24px;background:var(--border-strong);border-radius:99px;padding:3px;cursor:pointer}
 input[type=checkbox]:before{display:block;content:"";width:18px;height:18px;background:white;border-radius:100%;box-shadow:0 1px 4px #0002;transition:transform .2s}

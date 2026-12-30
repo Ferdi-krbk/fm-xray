@@ -497,30 +497,46 @@ function App() {
   };
   const settings = (
     <>
-      <label>
-        <Timer />
-        {t("Observation time", "İzleme süresi")}
-        <span className="grow" />
-        <strong>{seconds}s</strong>
-      </label>
-      <input
-        aria-label={t("Seconds", "Saniye")}
-        type="range"
-        min="5"
-        max="300"
-        step="5"
-        value={seconds}
-        onChange={(e) => duration(+e.target.value)}
-      />
-      <label>
-        <Box />
-        {t("Interactive mode", "Etkileşimli mod")}
+      <div className="setting-group">
+        <label>
+          <Timer />
+          {t("Observation time", "İzleme süresi")}
+          <span className="grow" />
+          <strong>{seconds}s</strong>
+        </label>
+        <small className="setting-hint">
+          {t(
+            "How long the file is monitored inside the sandbox during a live scan (5–300s). 25s catches delayed threats.",
+            "Canlı taramada dosyanın izole kabinde kaç saniye izleneceğini belirler (5–300s). Gecikmeli zararlılar için 25s önerilir.",
+          )}
+        </small>
         <input
-          type="checkbox"
-          checked={interactive}
-          onChange={() => toggle(!interactive)}
+          aria-label={t("Seconds", "Saniye")}
+          type="range"
+          min="5"
+          max="300"
+          step="5"
+          value={seconds}
+          onChange={(e) => duration(+e.target.value)}
         />
-      </label>
+      </div>
+      <div className="setting-group">
+        <label>
+          <Box />
+          {t("Interactive mode", "Etkileşimli mod")}
+          <input
+            type="checkbox"
+            checked={interactive}
+            onChange={() => toggle(!interactive)}
+          />
+        </label>
+        <small className="setting-hint">
+          {t(
+            "Shows console and installer windows during live scan so you can click through prompts. Keep off for silent auto scans.",
+            "Canlı taramada konsol ve kurulum pencerelerini görünür açar (sihirbazlarda ilerlemek için). Sessiz otomatik taramada kapalı kalsın.",
+          )}
+        </small>
+      </div>
     </>
   );
   const recentList = recent.map((item) => {
@@ -995,6 +1011,12 @@ function App() {
                     </div>
                     {settings}
                     <h3>{t("Hash lookup", "Özet sorgusu")}</h3>
+                    <small className="setting-hint setting-hint-flush">
+                      {t(
+                        "Checks only the file's SHA-256 fingerprint without uploading the file. Off stays completely offline.",
+                        "Dosyayı yüklemeden yalnızca SHA-256 parmak izini sorgular. Kapalıyken uygulama tamamen çevrimdışı çalışır.",
+                      )}
+                    </small>
                     <div className="segment">
                       {["", "VirusTotal", "MalwareBazaar"].map((v) => (
                         <Pill
