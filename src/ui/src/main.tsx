@@ -976,15 +976,23 @@ function App() {
                         {tr ? "Türkçe" : "English"}
                       </Pill>
                     </label>
-                    <label>
-                      <FolderOpen />
-                      X-Ray ile Tara
-                      <input
-                        type="checkbox"
-                        checked={menu}
-                        onChange={() => send("menu", { enable: !menu })}
-                      />
-                    </label>
+                    <div className="setting-group">
+                      <label>
+                        <FolderOpen />
+                        X-Ray ile Tara
+                        <input
+                          type="checkbox"
+                          checked={menu}
+                          onChange={() => send("menu", { enable: !menu })}
+                        />
+                      </label>
+                      <small className="setting-hint">
+                        {t(
+                          "Appears under 'Show more options' (Shift+F10) on Windows 11. Runs static scan first so a right-clicked file never executes automatically; use Live scan to run it in the sandbox.",
+                          "Windows 11'de 'Diğer seçenekleri göster' (Shift+F10) altında görünür. Güvenlik için önce statik tarama yapar; dosyayı Sandboxie/Sandbox içinde çalıştırmak için Canlı tara'ya basın.",
+                        )}
+                      </small>
+                    </div>
                     {settings}
                     <h3>{t("Hash lookup", "Özet sorgusu")}</h3>
                     <div className="segment">
