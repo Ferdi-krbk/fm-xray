@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.theme === "dark" ? "dark" : "light";
+    </script>
+    <style>
+      html { background: #f7f9fe; }
+      html[data-theme="dark"] { background: #0e1018; }
+    </style>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FM X-Ray</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
