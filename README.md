@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/app-icon.png" alt="FM X-Ray Logo" width="84" />
+</p>
+
 # FM X-Ray
 
 Windows 10/11 x64 • .NET 8 • React 19 • MIT • 0.2.1 preview

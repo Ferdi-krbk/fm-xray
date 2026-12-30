@@ -62,6 +62,7 @@ button:not(:disabled):active,.pill-glass-hover:active{transform:scale(.95)}
 .lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
 .brand{font-size:17px;letter-spacing:-.55px;font-weight:680;padding:7px 10px;gap:10px}
 .brand .lucide{width:25px;height:25px;color:var(--accent)}
+.brand-icon{width:26px;height:26px;flex:none}
 .controls{gap:4px}.controls button{width:36px;height:34px;padding:0}.controls svg{width:15px}.controls .close:hover{background:var(--danger);color:white}
 .island{position:absolute;left:50%;translate:-50% 0;max-width:55%;border:1px solid var(--glass-outer);background:var(--island-bg);box-shadow:var(--island-shadow);backdrop-filter:blur(32px) saturate(210%);padding:11px 19px;gap:10px;z-index:2}
 .island i{height:8px;width:8px;background:var(--emerald);border-radius:100%;flex-shrink:0}

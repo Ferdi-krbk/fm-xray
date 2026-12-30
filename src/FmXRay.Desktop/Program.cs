@@ -50,6 +50,7 @@ internal sealed class WebHostWindow : Window
         Width = 1090; Height = 760; MinWidth = 780; MinHeight = 580;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Title = "FM X-Ray";
+        try { Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/app-icon.ico")); } catch { }
         var savedTheme = Registry.GetValue(ThemeKey, "Dark", null);
         bool dark = savedTheme is 1;
         // An upgrade may have a theme only in WebView2 local storage.

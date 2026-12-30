@@ -9,7 +9,6 @@ import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
-  ScanLine,
   Scan,
   ScanSearch,
   FileUp,
@@ -585,7 +584,7 @@ function App() {
       >
         <header>
           <Pill className="brand" onClick={() => navigate(0)}>
-            <ScanLine />
+            <img src="/app-icon.svg" alt="" className="brand-icon" />
             FM X-Ray
           </Pill>
           <motion.button

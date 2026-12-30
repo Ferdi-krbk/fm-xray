@@ -11,6 +11,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
+SetupIconFile=..\assets\app-icon.ico
 UninstallDisplayIcon={app}\FmXRay.Desktop.exe
 OutputDir=..
 OutputBaseFilename=FM-XRay-Setup-x64
