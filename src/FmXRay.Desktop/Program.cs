@@ -123,12 +123,13 @@ internal sealed class WebHostWindow : Window
         var backend = Backend() ?? throw new InvalidOperationException();
         var seconds = msg.GetProperty("seconds").GetInt32();
         var interactive = msg.GetProperty("interactive").GetBoolean();
+        var includeSidecars = msg.TryGetProperty("sidecars", out var sc) && sc.GetBoolean();
         Send(new { type = "busy", mode = "live", name = scan!.Name });
         IProgress<string> progress = new Progress<string>(stage =>
         {
             if (running == source) Send(new { type = "stage", stage, seconds });
         });
-        live = await Task.Run(() => Isolation.Observe(backend, current!, scan, seconds, interactive, source.Token, progress.Report));
+        live = await Task.Run(() => Isolation.Observe(backend, current!, scan, seconds, interactive, source.Token, progress.Report, includeSidecars));
     }
     async void Receive(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {

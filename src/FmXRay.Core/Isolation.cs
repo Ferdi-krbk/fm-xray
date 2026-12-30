@@ -15,7 +15,72 @@ public static class Isolation
 {
     public static IIsolationBackend? Select(params IIsolationBackend[] options) => options.FirstOrDefault(x => x.Available);
     public static IIsolationBackend? Detect() => Select(new WindowsSandboxBackend(), new SandboxiePlusBackend());
-    public static async Task<Observation> Observe(IIsolationBackend backend, string path, Scan scan, int seconds, bool interactive, CancellationToken token, Action<string>? stage = null)
+    const int MaxSidecarFiles = 500;
+    const long MaxSidecarTotalBytes = 512L * 1024 * 1024;
+    const long MaxSidecarFileBytes = 200L * 1024 * 1024;
+    const int MaxSidecarDepth = 4;
+
+    internal static void StageSidecars(string sourcePath, string inputDir, CancellationToken token)
+    {
+        var sourceFull = Path.GetFullPath(sourcePath);
+        var sourceDir = Path.GetDirectoryName(sourceFull);
+        if (string.IsNullOrEmpty(sourceDir) || !Directory.Exists(sourceDir)) return;
+        int copied = 0;
+        long totalBytes = 0;
+        var reserved = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "FmXRay.SandboxAgent.exe",
+            "job.json",
+            "sample" + Path.GetExtension(sourceFull).ToLowerInvariant()
+        };
+        var queue = new Queue<(string Dir, int Depth)>();
+        queue.Enqueue((sourceDir, 0));
+        while (queue.Count > 0 && copied < MaxSidecarFiles && totalBytes < MaxSidecarTotalBytes)
+        {
+            token.ThrowIfCancellationRequested();
+            var (dir, depth) = queue.Dequeue();
+            IEnumerable<string> entries;
+            try { entries = Directory.EnumerateFileSystemEntries(dir); }
+            catch (IOException) { continue; }
+            catch (UnauthorizedAccessException) { continue; }
+            foreach (var entry in entries)
+            {
+                token.ThrowIfCancellationRequested();
+                if (copied >= MaxSidecarFiles || totalBytes >= MaxSidecarTotalBytes) break;
+                FileAttributes attrs;
+                try { attrs = File.GetAttributes(entry); }
+                catch (IOException) { continue; }
+                catch (UnauthorizedAccessException) { continue; }
+                if (attrs.HasFlag(FileAttributes.ReparsePoint)) continue;
+                if (attrs.HasFlag(FileAttributes.Directory))
+                {
+                    if (depth < MaxSidecarDepth) queue.Enqueue((entry, depth + 1));
+                    continue;
+                }
+                if (string.Equals(Path.GetFullPath(entry), sourceFull, StringComparison.OrdinalIgnoreCase)) continue;
+                var rel = Path.GetRelativePath(sourceDir, entry);
+                if (depth == 0 && reserved.Contains(rel)) continue;
+                FileInfo info;
+                try { info = new FileInfo(entry); }
+                catch (IOException) { continue; }
+                catch (UnauthorizedAccessException) { continue; }
+                if (info.Length > MaxSidecarFileBytes || totalBytes + info.Length > MaxSidecarTotalBytes) continue;
+                var dest = Path.Combine(inputDir, rel);
+                try
+                {
+                    var destDir = Path.GetDirectoryName(dest);
+                    if (!string.IsNullOrEmpty(destDir)) Directory.CreateDirectory(destDir);
+                    File.Copy(entry, dest, overwrite: false);
+                    copied++;
+                    totalBytes += info.Length;
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+    }
+
+    public static async Task<Observation> Observe(IIsolationBackend backend, string path, Scan scan, int seconds, bool interactive, CancellationToken token, Action<string>? stage = null, bool includeSidecars = false)
     {
         var ext = Path.GetExtension(path).ToLowerInvariant();
         if (!backend.Available || ext is not (".exe" or ".msi" or ".bat" or ".ps1")) throw new InvalidOperationException("Unsupported");
@@ -31,6 +96,7 @@ public static class Isolation
             File.Copy(path, target);
             using (var f = File.OpenRead(target))
                 if (Convert.ToHexString(await SHA256.HashDataAsync(f, token)) != scan.Sha256) throw new IOException("File changed");
+            if (includeSidecars) StageSidecars(path, input, token);
             File.Copy(Path.Combine(AppContext.BaseDirectory, "agent", "FmXRay.SandboxAgent.exe"), Path.Combine(input, "FmXRay.SandboxAgent.exe"));
             File.WriteAllText(Path.Combine(input, "job.json"), JsonSerializer.Serialize(job));
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(token);

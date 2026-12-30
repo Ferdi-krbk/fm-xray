@@ -336,6 +336,7 @@ function App() {
     [error, fail] = useState("");
   const [seconds, duration] = useState(25),
     [interactive, toggle] = useState(false),
+    [sidecars, setSidecars] = useState(localStorage.sidecars === "1"),
     [isolated, choose] = useState(false);
   const [provider, lookup] = useState(""),
     [key, api] = useState(""),
@@ -421,6 +422,9 @@ function App() {
     document.documentElement.lang = localStorage.lang = tr ? "tr" : "en";
   }, [tr]);
   useEffect(() => {
+    localStorage.sidecars = sidecars ? "1" : "0";
+  }, [sidecars]);
+  useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty("--accent", (localStorage.accent = accent));
     const rgb = accent
@@ -463,7 +467,7 @@ function App() {
       ),
     );
   };
-  const opts = { seconds, interactive, isolated: isolated && !!backend };
+  const opts = { seconds, interactive, sidecars, isolated: isolated && !!backend };
   const labels = [
     t("Scan", "Tarama"),
     t("History", "Geçmiş"),
@@ -534,6 +538,23 @@ function App() {
           {t(
             "Shows console and installer windows during live scan so you can click through prompts. Keep off for silent auto scans.",
             "Canlı taramada konsol ve kurulum pencerelerini görünür açar (sihirbazlarda ilerlemek için). Sessiz otomatik taramada kapalı kalsın.",
+          )}
+        </small>
+      </div>
+      <div className="setting-group">
+        <label>
+          <FolderOpen />
+          {t("Include folder DLLs", "Klasördeki yan dosyaları al")}
+          <input
+            type="checkbox"
+            checked={sidecars}
+            onChange={() => setSidecars(!sidecars)}
+          />
+        </label>
+        <small className="setting-hint">
+          {t(
+            "Copies companion DLLs and subfolders read-only into the sandbox (max 500 files / 512 MB). Keep off for crowded folders like Downloads.",
+            "Yan DLL ve alt klasörleri kabine salt okunur kopyalar (en fazla 500 dosya / 512 MB). İndirilenler gibi kalabalık klasörlerde kapalı tutun.",
           )}
         </small>
       </div>
